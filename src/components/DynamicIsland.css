@@ -1,0 +1,36 @@
+.dynamic-island-container {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.dynamic-island {
+  min-width: 120px;
+  height: 36px;
+  border-radius: 20px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  pointer-events: auto;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.dynamic-island-container.expanded .dynamic-island {
+  min-width: 280px;
+  height: 64px;
+  border-radius: 32px;
+}
+
+.island-default {
+  animation: fadeIn 0.3s ease;
+}

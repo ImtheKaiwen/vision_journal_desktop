@@ -1,0 +1,97 @@
+:root {
+  /* Colors from Image 2 */
+  --bg-color: #E8EDF2;
+  --sidebar-bg: #2D3748; /* Dark Blue/Gray */
+  --card-bg: #FFFFFF;
+  --accent-blue: #5A7D9A;
+  --accent-gold: #C2A878;
+  --accent-yellow: #C2A878; /* Using Gold as the primary accent */
+  --accent-green: #76A88B; /* Muted green for completion */
+  --accent-red: #A85A5A;
+  
+  --text-primary: #1A202C;
+  --text-secondary: #4A5568;
+  --border-color: rgba(0, 0, 0, 0.05);
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  
+  /* Spacing & Borders - "Köşesiz" (Rounded) */
+  --sidebar-width: 0px; /* Removing sidebar width */
+  --radius-xl: 32px; 
+  --radius-lg: 20px;
+  --radius-md: 12px;
+
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  display: flex; /* Sidebar + Main Content */
+}
+
+.main-content {
+  flex: 1;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 40px;
+  scroll-behavior: smooth;
+  position: relative;
+}
+
+/* Glassmorphism Utility */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 0; /* Hide scrollbar for mobile look */
+}
+
+/* Global Styles */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: all 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.95);
+}
